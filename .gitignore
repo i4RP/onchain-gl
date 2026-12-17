@@ -12,3 +12,7 @@ contracts/broadcast/
 .vercel
 .DS_Store
 deployments/local.json
+deployments/31337.json
+web/.env.local
+web/next-env.d.ts
+web/tsconfig.tsbuildinfo

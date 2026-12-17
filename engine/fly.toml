@@ -1,0 +1,37 @@
+# fly deploy --config engine/fly.toml --dockerfile engine/Dockerfile   (run from the repo root)
+# One shared-cpu-1x / 256MB machine: roughly $2–3 per month.
+app = "ibex-engine"
+primary_region = "ewr" # New Jersey: closest to the US equity venues
+
+[build]
+  dockerfile = "engine/Dockerfile"
+
+[env]
+  PORT = "8787"
+  NODE_ENV = "production"
+  TRUST_PROXY = "1"
+  FEED_A = "alpaca"
+  FEED_B = "pyth"
+  LOG_DIR = "/data/logs"
+# Secrets (fly secrets set ...): ENGINE_SIGNER_KEY RELAYER_KEY RPC_URL CHAIN_ID VAULT_ADDRESS ALPACA_KEY ALPACA_SECRET CORS_ORIGIN
+
+[http_service]
+  internal_port = 8787
+  force_https = true
+  auto_stop_machines = "off"   # the price buffers must stay warm
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    interval = "15s"
+    timeout = "2s"
+    method = "GET"
+    path = "/health"
+
+[mounts]
+  source = "ibex_logs"
+  destination = "/data"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
