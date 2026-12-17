@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+dist/
+.env
+.env.local
+*.log
+logs/
+contracts/cache/
+contracts/out/
+contracts/broadcast/
+.vercel
+.DS_Store
+deployments/local.json

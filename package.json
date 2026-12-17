@@ -1,0 +1,17 @@
+{
+  "name": "onchain-gl",
+  "private": true,
+  "license": "MIT",
+  "description": "ONCHAIN (onchain.gl) — on-chain mini games. Game #1: IBEX, a fail-closed NVDA payout game.",
+  "packageManager": "pnpm@11.28.6",
+  "scripts": {
+    "test": "pnpm -r test && pnpm test:contracts",
+    "test:contracts": "cd contracts && forge test",
+    "vectors": "pnpm --filter @ibex/shared vectors",
+    "sim": "pnpm --filter @ibex/engine sim",
+    "dev:engine": "pnpm --filter @ibex/engine dev",
+    "dev:web": "pnpm --filter @ibex/web dev",
+    "dev:chain": "anvil --block-time 1",
+    "deploy:local": "bash scripts/deploy-local.sh"
+  }
+}

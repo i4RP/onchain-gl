@@ -1,0 +1,17 @@
+{
+  "name": "@ibex/shared",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": { ".": "./src/index.ts", "./vectors.json": "./vectors/payout.json" },
+  "scripts": {
+    "test": "vitest run",
+    "vectors": "tsx scripts/gen-vectors.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": { "viem": "^2.21.0" },
+  "devDependencies": { "tsx": "^4.19.0", "typescript": "^5.6.0", "vitest": "^2.1.0" }
+}
