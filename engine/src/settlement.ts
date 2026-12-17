@@ -131,7 +131,10 @@ export class SettlementEngine {
     if (s.orderUsed) throw new Reject('order already settled');
     if (order.margin > s.marginCap) throw new Reject('margin above cap');
     if (s.maxQueuedLiability > 0n && s.totalQueued > s.maxQueuedLiability) throw new Reject('payout queue full');
-    const available = order.useQueue ? s.queued : s.claimable + s.pendingWithdrawal;
+    // Only free balance counts at acceptance. A withdrawal that was already requested could
+    // complete before the settlement lands; one requested after this point cannot (the vault
+    // delays it and still debits losses from it).
+    const available = order.useQueue ? s.queued : s.claimable;
     if (order.margin > available) throw new Reject(order.useQueue ? 'insufficient queue balance' : 'insufficient balance');
   }
 

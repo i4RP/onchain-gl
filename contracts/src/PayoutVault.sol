@@ -506,7 +506,7 @@ contract PayoutVault is Ownable2Step, Pausable, ReentrancyGuard, EIP712 {
         if (maxMargin_ == 0 || maxMargin_ > type(uint128).max) revert BadParam();
         if (bootstrapMarginCap_ > maxMargin_) revert BadParam();
         if (maxMarginPoolBps_ > 10_000) revert BadParam();
-        if (houseEdgeWad_ > 1e18) revert BadParam();
+        if (houseEdgeWad_ > 100e18) revert BadParam();
         if (maxProfitMult_ == 0 || maxProfitMult_ > 100) revert BadParam();
         if (rewardPerUsdc_ > 1_000e18) revert BadParam();
         maxLeverage = maxLeverage_;

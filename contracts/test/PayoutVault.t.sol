@@ -554,7 +554,7 @@ contract PayoutVaultTest is Base {
         vm.expectRevert(PayoutVault.BadParam.selector);
         vault.setRiskParams(101, 250 * U, 25 * U, 500, 0.2e18, 5, 0.1e18, 0);
         vm.expectRevert(PayoutVault.BadParam.selector);
-        vault.setRiskParams(100, 250 * U, 25 * U, 500, 1.1e18, 5, 0.1e18, 0);
+        vault.setRiskParams(100, 250 * U, 25 * U, 500, 100.1e18, 5, 0.1e18, 0);
         vm.expectRevert(PayoutVault.BadParam.selector);
         vault.setWithdrawDelay(8 days);
     }

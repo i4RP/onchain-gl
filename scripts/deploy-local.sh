@@ -18,7 +18,7 @@ cd ..
 node -e '
 const d = require("./deployments/31337.json");
 require("fs").writeFileSync("web/.env.local", [
-  "NEXT_PUBLIC_ENGINE_URL=http://localhost:8787",
+  "NEXT_PUBLIC_ENGINE_URL='"${ENGINE_URL:-http://localhost:8787}"'",
   "NEXT_PUBLIC_CHAIN_ID=31337",
   "NEXT_PUBLIC_RPC_URL='"$RPC_URL"'",
   "NEXT_PUBLIC_VAULT_ADDRESS=" + d.vault,

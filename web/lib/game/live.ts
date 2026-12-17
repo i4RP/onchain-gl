@@ -240,7 +240,8 @@ export function useLiveGame(): Game {
         await refetch();
       },
       connect() {
-        const c = connectors.find((x) => x.type === 'injected') ?? connectors[0];
+        const hasWallet = typeof window !== 'undefined' && 'ethereum' in window;
+        const c = (hasWallet ? connectors.find((x) => x.type === 'injected') : connectors.find((x) => x.type === 'mock')) ?? connectors.find((x) => x.type === 'coinbaseWallet') ?? connectors[0];
         if (c) connect({ connector: c, chainId: CHAIN_ID });
       },
       disconnect() {

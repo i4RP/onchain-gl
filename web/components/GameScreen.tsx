@@ -161,7 +161,7 @@ export function GameScreen({ game, onToggleMode, canGoLive }: { game: Game; onTo
           </div>
 
           <div className="mt-3 grid grid-cols-3 gap-2">
-            <Stat label="Balance" value={`$${usd(snap.balance)}`} sub={snap.pendingWithdrawal ? 'Withdrawal pending' : 'Deposit · Withdraw'} onOpen={() => setSheet('wallet')} />
+            <Stat label="Balance" value={`$${usd(snap.balance)}`} sub={snap.pendingWithdrawal ? 'Withdrawal pending' : 'Add · Withdraw'} onOpen={() => setSheet('wallet')} />
             <Stat label="Queue" value={`$${usd(snap.queued)}`} sub={`Pool $${usd(snap.pool, 0)}`} onOpen={() => setSheet('queue')} />
             <Stat label={snap.cfg.symbol} value={tokens(snap.reward.balance + snap.reward.locked)} sub="Loss rewards" onOpen={() => setSheet('rewards')} />
           </div>

@@ -256,8 +256,9 @@ describe('chain pre-checks and relay', () => {
       expect(res).toEqual({ ok: false, error });
       expect(r.sink.lines).toHaveLength(0);
     }
-    // funds in a pending withdrawal still back the stake; queue stake works with enough queue
-    expect((await roundTrip(rig(T_OPEN, {}, { chain: chainWith({ claimable: 0n, pendingWithdrawal: 100_000_000n }) }))).res.ok).toBe(true);
+    // funds already in a pending withdrawal do NOT back a new stake (they could leave before settlement)
+    expect((await roundTrip(rig(T_OPEN, {}, { chain: chainWith({ claimable: 0n, pendingWithdrawal: 100_000_000n }) }))).res).toMatchObject({ ok: false, error: 'insufficient balance' });
+    // queue stake works with enough queue
     expect((await roundTrip(rig(T_OPEN, {}, { chain: chainWith({ claimable: 0n, queued: 100_000_000n }) }), 180.09, { useQueue: true })).res.ok).toBe(true);
   });
 
