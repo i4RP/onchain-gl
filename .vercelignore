@@ -1,0 +1,7 @@
+contracts
+engine
+logs
+deployments
+scripts
+**/node_modules
+**/.next
